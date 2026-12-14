@@ -8,8 +8,6 @@
     "DAGeneralEventsMixin",
     "IERevolverFlareMixin",
     "MekanismChemicalUpgradeMixin",
-    "MoonlightProviderRaceMixin",
-    "OwoSidedCodecMixin",
     "PotatoProjectileEntityMixin",
     "RibbitEntityMixin"
   ],

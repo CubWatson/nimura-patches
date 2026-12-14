@@ -1,5 +1,14 @@
 # Changelog
 
+## 1.10.0
+- Removed the Moonlight provider-registration patch (`MoonlightProviderRaceMixin`). Moonlight 1.21.1-3.9.6 now keeps its
+  provider list in thread-safe collections, so the random "Supplementaries Squared has failed to load correctly" start-up
+  crash can't happen any more. Recover it from tag `v1.9.0` if needed.
+- Removed the owo-lib packet codec patch (`OwoSidedCodecMixin`). owo-lib 0.12.15.6-beta.1 unpacks its codec on every
+  return itself ("Resolve issue with latest neoforge update"), so joining a world works without it on NeoForge 21.1.268.
+  Recover it from tag `v1.9.0` if needed.
+- All other fixes are unchanged and still needed with the current versions of their mods.
+
 ## 1.9.0
 - owo-lib 0.12.15.5-beta.1 + NeoForge 21.1.259 or newer: joining any world (singleplayer or a server) no longer
   disconnects you instantly with "Failed encoding custom payload accessories:main: [owo] Sided Packet Codec has not been
