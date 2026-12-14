@@ -16,5 +16,6 @@
   "client": [],
   "injectors": {
     "defaultRequire": 1
-  }
+  },
+  "plugin": "dev.nimura.patches.NimuraMixinPlugin"
 }
