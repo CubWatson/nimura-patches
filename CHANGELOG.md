@@ -1,5 +1,17 @@
 # Changelog
 
+## 1.11.0
+- Aquaculture 2.7.22: a tackle box menu created without its block entity no longer crashes the game
+  (`AquacultureTackleBoxMixin`). `TackleBoxContainer.stillValid` and `removed` used the box without a null check, so the
+  "Ticking player" crash hit every tick the menu was open. Such a menu now counts as invalid (the game closes it), and
+  closing it skips the box's close bookkeeping. Found by the Nimura test loop's block-screen check.
+- Create Bionics 2.5.3: the organ mob no longer crashes dedicated servers (`BionicsOrganServerMixin` +
+  `NimuraMixinPlugin`). Its constructor set a field to the client-only `PartPose.ZERO`, which throws
+  `NoClassDefFoundError` on a server. On dedicated servers that one instruction now stores `null` instead; the field is only
+  read by the client model. A normal `@Redirect` can't do this, because its handler would name `PartPose` and Mixin can't
+  load that class on a server, so a small mixin config plugin edits the bytecode directly. Verified on a NeoForge 21.1.268
+  dedicated server: the organ spawns, saves and reloads after a restart. Clients are unchanged.
+
 ## 1.10.0
 - Removed the Moonlight provider-registration patch (`MoonlightProviderRaceMixin`). Moonlight 1.21.1-3.9.6 now keeps its
   provider list in thread-safe collections, so the random "Supplementaries Squared has failed to load correctly" start-up
